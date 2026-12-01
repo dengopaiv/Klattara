@@ -306,6 +306,17 @@ The tools in src/tools measure how clear the voice is, using a speech recognizer
 
 The full license texts for the included data are in THIRD-PARTY-NOTICES.txt.
 
+## This fork
+
+dengopaiv/Klattara is RetroBunn's Klattara, at RetroBunn's commit d614757 (Fujisaki intonation and two voices), with these changes:
+
+1. It builds for 64-bit NVDA only: no 32-bit DLL and no add-on for 32-bit NVDA, and it needs NVDA 2026.1 or later (commit b36584f).
+2. Two engine changes by dgomez42, taken on 2026-12-01 from RetroBunn/Klattara pull request 2 ("Klattara on macOS, iOS, Android, Linux and the web; engine and NVDA fixes"), which was still open and unmerged upstream at the time. They were cherry-picked unchanged, keep dgomez42 as their author, and each ends with the upstream commit it came from:
+   - "Engine: stop flattening the pitch at low sample rates" (upstream bf34a13). The glottal source capped its phase step at a twentieth of the sample rate, 551 Hz at 11025 Hz, which flattened the peaks of a high voice or a wide inflection. The cap is now a quarter of the sample rate. The base pitch setting stays 40 to 550 Hz.
+   - "Speaking rate from 30 to 1920 words per minute" (upstream 7d8fd52). The rate table gains two measured rows, so `klattara_set_rate` takes 0.2032 to 8.5276 and `[:speed]` takes 30 to 1920. Every point between 38 and 1796 words per minute is unchanged. The NVDA add-on's rate slider is not changed by it. That commit's message mentions a file, issue_wpm_range.md, which is part of the pull request and not of this fork; it is dgomez42's draft of RetroBunn/Klattara issue 1.
+
+The rest of that pull request is not taken: its NVDA add-on changes build on a "1.9.2" snapshot that is not in RetroBunn's history, its Android, Linux and KlattPad builds include 32-bit targets, which this fork does not build, and its new platforms bring third-party files that would need listing in THIRD-PARTY-NOTICES.txt. If RetroBunn merges it, the fork follows upstream again from there.
+
 ## License
 
 Klattara is released under the MIT License. See the LICENSE file.
